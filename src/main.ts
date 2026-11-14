@@ -3,6 +3,7 @@ import { createEngine } from "./lib/engine";
 import { inspectSensitivity } from "./lib/sensitivity";
 import { ACTION_META } from "./lib/prompts";
 import { DEFAULT_SAMPLE, SAMPLES } from "./lib/samples";
+import { watchSelections } from "./lib/extension-bridge";
 import type { ActionId, GenerateHold, GenerateSuccess, Lamp, UserMode } from "./types";
 
 const engine = createEngine();
@@ -334,3 +335,13 @@ async function run(action: ActionId, cloudConsent: boolean): Promise<void> {
 }
 
 render();
+
+// Side-panel mode: a page selection sent from the right-click menu replaces the draft.
+watchSelections((sel) => {
+  state.text = sel.text;
+  state.result = null;
+  state.pendingAction = null;
+  log(`Loaded ${sel.text.length} characters selected on ${sel.origin}. Nothing was sent anywhere.`);
+  render();
+  document.querySelector<HTMLTextAreaElement>("#draft")?.focus();
+});

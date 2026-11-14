@@ -2,14 +2,15 @@
   "name": "inkkeep",
   "version": "0.1.0",
   "private": true,
-  "description": "InkKeep — a writing assistant that stays on your device unless you say otherwise. #BuildHybridAI 2026.",
+  "description": "InkKeep \u2014 a writing assistant that stays on your device unless you say otherwise. #BuildHybridAI 2026.",
   "license": "Apache-2.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "build:extension": "tsc --noEmit && vite build --mode extension"
   },
   "dependencies": {
     "firebase": "^12.5.0"

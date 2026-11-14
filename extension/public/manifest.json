@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "InkKeep",
+  "version": "0.1.0",
+  "description": "Write and review sensitive text on your device first. Cloud only when you say so.",
+  "minimum_chrome_version": "139",
+  "action": { "default_title": "Open InkKeep" },
+  "side_panel": { "default_path": "index.html" },
+  "background": { "service_worker": "background.js" },
+  "permissions": ["sidePanel", "contextMenus", "storage"],
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}

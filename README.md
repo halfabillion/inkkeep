@@ -51,3 +51,13 @@ If the config is missing, the app stays in demo mode. It will not call any other
 ## Licence
 
 Apache License 2.0. See [LICENSE](./LICENSE).
+
+## Chrome side panel (extension build)
+
+```bash
+npm run build:extension
+```
+
+Then open `chrome://extensions`, turn on Developer mode, choose **Load unpacked** and pick `dist-extension/`. Click the InkKeep toolbar icon to open the side panel, or select text on any page and right-click **Review in InkKeep (stays on device)**.
+
+The extension asks for three permissions only: `sidePanel`, `contextMenus` and `storage`. It has no host permissions and no content scripts. A selection is held in `chrome.storage.session` (memory only), read once by the panel and then cleared; the activity log records the page origin, never the full URL.

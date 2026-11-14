@@ -1,0 +1,53 @@
+# InkKeep
+
+A writing and review assistant that stays on your device unless you say otherwise.
+
+InkKeep is an entry for [#BuildHybridAI 2026](https://firebasehybridaihackathon.devpost.com/). All generative inference goes through the [Firebase AI Logic](https://firebase.google.com/docs/ai-logic/hybrid/web/get-started) hybrid SDK: Gemini Nano 4 on Chrome Desktop when it is available, and a cloud Gemini model only when the user allows it.
+
+## Why it exists
+
+On-device models are private and free to run. Cloud models are more capable and available on every machine. Most “hybrid” demos hide that choice. InkKeep makes the choice the product:
+
+- **On-device first** — use Nano when it is there; fall back to cloud if it is not.
+- **Locked** — never leave the machine. If Nano is missing, InkKeep refuses rather than quietly calling the cloud.
+- **Ask before cloud** — show what would be sent, and wait for a yes.
+
+A lamp on every response reports the actual `inferenceSource` from the SDK (`ON_DEVICE` or `IN_CLOUD`), or `LOCKED` / `WAITING` from our policy.
+
+A local, non-model check recommends Locked when it sees payment-card-like numbers, IBANs, UK National Insurance patterns, or similar sensitive markers. That check never goes to a model.
+
+## Actions
+
+Each action is a **single-turn** prompt. On-device inference does not support multi-turn chat, tools, or PDFs.
+
+- Rewrite
+- Shorten
+- Formalise
+- Risk review (structured JSON)
+- Summarise
+
+## Run locally (demo mode)
+
+Demo mode needs no Firebase project. Responses are a deterministic local stand-in so the UI, routing and sensitivity policy can be developed and tested offline. The lamp is labelled as a stand-in.
+
+```bash
+npm install
+npm test
+npm run dev
+```
+
+Open the printed localhost URL. Toggle “Pretend Nano is available” to walk the on-device and fallback paths.
+
+## Run with real Firebase AI Logic
+
+1. Create a free Firebase project (Spark). Enable Firebase AI Logic (Gemini Developer API) and App Check.
+2. Copy `.env.example` to `.env` and fill in the **public** web config only.
+3. For localhost, leave `VITE_FIREBASE_APPCHECK_DEBUG=true`, start the app, and safelist the printed debug token in the Firebase console. Hackathon rules accept debug tokens in submissions.
+4. Use **Chrome on Desktop, version 139 or higher**. Enable `chrome://flags/#prompt-api-for-gemini-nano-multimodal-input` and restart Chrome. The first on-device call may download the model (several minutes). `initializeDeviceModel()` runs after you click an action, as the SDK requires a user gesture.
+5. `npm run dev` or `npm run build && npm run preview`.
+
+If the config is missing, the app stays in demo mode. It will not call any other model API.
+
+## Licence
+
+Apache License 2.0. See [LICENSE](./LICENSE).

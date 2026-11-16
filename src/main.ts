@@ -182,7 +182,7 @@ function render(): void {
       <section class="panel" aria-labelledby="draft-title">
         <h2 id="draft-title">Draft</h2>
         <div id="banner-slot">${bannerHtml(state.text)}</div>
-        <textarea id="draft" spellcheck="true" placeholder="Paste a draft you would rather keep on this machine.">${escapeHtml(state.text)}</textarea>
+        <textarea id="draft" aria-labelledby="draft-title" spellcheck="true" placeholder="Paste a draft you would rather keep on this machine.">${escapeHtml(state.text)}</textarea>
         <div class="actions">${actions}</div>
         <p class="kbd-hint">Shortcut: Ctrl+Enter (or ⌘+Enter) runs Rewrite. Arrow keys move between modes.</p>
         <div class="row">

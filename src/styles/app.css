@@ -8,7 +8,7 @@
   --lamp-device: #1f7a4d;
   --lamp-cloud: #2c4a6e;
   --lamp-lock: #8b2b22;
-  --lamp-wait: #b26116;
+  --lamp-wait: #9a5410;
   --lamp-error: #6b1c1c;
   --shadow: 0 18px 50px rgba(26, 23, 20, 0.08);
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", "Times New Roman", serif;
@@ -142,7 +142,7 @@ textarea {
   padding: 0;
 }
 textarea:focus { outline: none; }
-textarea::placeholder { color: #9a9084; }
+textarea::placeholder { color: #6b6359; }
 
 .actions {
   display: flex;
@@ -198,7 +198,7 @@ textarea::placeholder { color: #9a9084; }
   white-space: pre-wrap;
   word-break: break-word;
 }
-.output.empty { color: #9a9084; font-style: italic; }
+.output.empty { color: #6b6359; font-style: italic; }
 
 .lamp {
   display: inline-flex;
@@ -267,7 +267,7 @@ textarea::placeholder { color: #9a9084; }
   color: var(--ink-soft);
 }
 .log li { padding: 4px 0; border-bottom: 1px dotted var(--rule); }
-.log .empty { font-family: var(--sans); font-size: 0.85rem; color: #9a9084; }
+.log .empty { font-family: var(--sans); font-size: 0.85rem; color: #6b6359; }
 
 .flags { display: flex; flex-direction: column; gap: 10px; }
 .flag {
@@ -297,7 +297,7 @@ footer.fine {
   margin-top: 36px;
   font-family: var(--sans);
   font-size: 0.75rem;
-  color: #8a8278;
+  color: #6b6359;
   line-height: 1.5;
 }
 

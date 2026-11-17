@@ -22,14 +22,33 @@ Hybrid AI demos usually hide where inference happens. For drafts like bank compl
 - `response.inferenceSource` drives the lamp and log.
 - App Check (debug token on localhost, as the rules allow). TypeScript + Vite; unit tests for routing, prompts, sensitivity, samples, extension bridge.
 
-## Challenges
-On-device inference is single-turn with no tools or PDFs, so every action is designed as one self-contained prompt; and "fallback" had to be made explicit rather than silent.
+## Challenges we ran into
+- On-device inference is single-turn, with no tools or PDFs. Each action had to work as one self-contained prompt, including Risk review, which returns structured JSON.
+- Silent fallback is the default failure of hybrid apps. We pulled the routing decision into one pure function (`decideRoute`) so Locked can be proven, in tests, never to reach the cloud.
+- The model download needs a user gesture, so `initializeDeviceModel()` waits for the first click and shows progress instead of stalling.
+- In the extension we wanted zero host permissions. The selection goes through `chrome.storage.session` and is read once, then cleared, rather than through a content script.
 
-## Accomplishments
-A hybrid app where privacy routing is visible, testable and refusable — not a hidden implementation detail.
+## Accomplishments that we're proud of
+- A hybrid app where privacy routing is visible, testable and refusable, not a hidden implementation detail.
+- A lamp that only reports what the SDK actually says (`inferenceSource`), never a guess.
+- Accessible by default: keyboard path, labelled controls and WCAG AA contrast on every text style, including the lamp.
+- 30 unit tests across routing, prompts, sensitivity, samples, the demo engine and the extension bridge.
+
+## What we learned
+Users trust an assistant more when it can say "no, that would leave your machine". Making refusal a first-class state (Locked) was more useful than making fallback smarter.
 
 ## What's next
 Thin Android wrapper for on-device Nano on mobile; more locale-specific sensitivity patterns.
+
+## Try it (for judges)
+1. Open the hosted demo or run `npm install && npm run dev`.
+2. Pick the "Bank complaint (sensitive)" sample: the sensitivity banner recommends Locked.
+3. Choose Locked and click Rewrite: on a machine without Nano, InkKeep refuses and explains why, and nothing is sent.
+4. Switch to Ask before cloud: the exact payload is shown, and nothing goes out until you click yes. The lamp then reads CLOUD.
+5. In Chrome 139+ with Nano enabled, the same action shows ON DEVICE.
+
+## Built with
+Firebase AI Logic (hybrid web SDK, Gemini Nano + Gemini Developer API), Firebase App Check, TypeScript, Vite, Vitest, Chrome Extensions MV3 (side panel).
 
 ## Links (fill at submit time)
 - Repo (public, Apache-2.0, `halfabillion` GitHub): TBD

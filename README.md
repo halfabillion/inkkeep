@@ -101,4 +101,4 @@ npm run build:extension
 
 ## Licence
 
-Apache License 2.0. See [LICENSE](./LICENSE).
+Apache License 2.0. Copyright 2026 Ali Ghaedi. See [LICENSE](./LICENSE).

@@ -51,7 +51,7 @@ Thin Android wrapper for on-device Nano on mobile; more locale-specific sensitiv
 Firebase AI Logic (hybrid web SDK, Gemini Nano + Gemini Developer API), Firebase App Check, TypeScript, Vite, Vitest, Chrome Extensions MV3 (side panel).
 
 ## Links (fill at submit time)
-- Repo (public, Apache-2.0, `halfabillion` GitHub): TBD
+- Repo (Apache-2.0, `halfabillion` GitHub): https://github.com/halfabillion/inkkeep — currently **private** pending Ali's confirmation to make it public. Do not final-submit on Devpost until the repo is public and the YouTube URL exists.
 - Hosted demo: TBD (optional)
 - YouTube demo (public, ≤3 min): TBD — Ali uploads
 
